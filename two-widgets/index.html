@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Два виджета · Стенд виджета v2</title>
+        <link rel="stylesheet" href="/widget-lab/assets/site.css" />
+    </head>
+    <body>
+        <header class="lab-header">
+            <div class="shell lab-header__inner">
+                <a class="lab-home" href="/widget-lab/">Стенд виджета v2</a>
+                <nav class="lab-nav" aria-label="Сценарии">
+                    <ul>
+                        <li><a href="/widget-lab/content/">В контенте</a></li>
+                        <li><a href="/widget-lab/sidebar/">В сайдбаре</a></li>
+                        <li><a href="/widget-lab/full-width/">На всю ширину</a></li>
+                        <li><a href="/widget-lab/article/">В длинной статье</a></li>
+                        <li><a href="/widget-lab/two-widgets/" aria-current="page">Два виджета</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main class="shell test-page">
+            <h1>Два виджета</h1>
+            <div class="mock mock--header">Шапка сайта</div>
+            <div class="widget-pair">
+                <section class="widget-slot" aria-labelledby="first-title">
+                    <h2 id="first-title" class="mock mock--caption">Первый экземпляр</h2>
+                    <gp-widget id="widget-lab-first" widget-id="1bcade178c8b0c862396772c423cb95d"></gp-widget>
+                </section>
+                <section class="widget-slot" aria-labelledby="second-title">
+                    <h2 id="second-title" class="mock mock--caption">Второй экземпляр</h2>
+                    <gp-widget id="widget-lab-second" widget-id="2cb1a80fe20f01ff1cbd3d270bcb8860"></gp-widget>
+                </section>
+            </div>
+        </main>
+        <footer class="shell test-footer"><div class="mock mock--footer">Подвал сайта</div></footer>
+        <script async src="https://dev1.goprotect.ru/widget/v2/embed.js"></script>
+    </body>
+</html>

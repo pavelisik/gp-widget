@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>В длинной статье · Стенд виджета v2</title>
+        <link rel="stylesheet" href="/widget-lab/assets/site.css" />
+    </head>
+    <body>
+        <header class="lab-header">
+            <div class="shell lab-header__inner">
+                <a class="lab-home" href="/widget-lab/">Стенд виджета v2</a>
+                <nav class="lab-nav" aria-label="Сценарии">
+                    <ul>
+                        <li><a href="/widget-lab/content/">В контенте</a></li>
+                        <li><a href="/widget-lab/sidebar/">В сайдбаре</a></li>
+                        <li><a href="/widget-lab/full-width/">На всю ширину</a></li>
+                        <li><a href="/widget-lab/article/" aria-current="page">В длинной статье</a></li>
+                        <li><a href="/widget-lab/two-widgets/">Два виджета</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main class="shell test-page">
+            <h1>В длинной статье</h1>
+            <div class="mock mock--header">Шапка сайта</div>
+            <div class="article">
+                <div class="mock mock--hero">Баннер статьи</div>
+                <div class="mock mock--article">Начало статьи</div>
+                <div class="mock mock--medium">Иллюстрация к статье</div>
+                <div class="mock mock--article">Продолжение статьи</div>
+                <div class="widget-slot" aria-label="Виджет внутри длинной статьи">
+                    <gp-widget widget-id="1bcade178c8b0c862396772c423cb95d"></gp-widget>
+                    <script async src="https://dev1.goprotect.ru/widget/v2/embed.js"></script>
+                </div>
+                <div class="mock mock--article">Конец статьи</div>
+            </div>
+        </main>
+        <footer class="shell test-footer"><div class="mock mock--footer">Подвал сайта</div></footer>
+    </body>
+</html>
