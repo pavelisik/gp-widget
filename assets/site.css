@@ -202,7 +202,7 @@ h1 {
     grid-template-columns: 13rem minmax(0, 1fr);
 }
 .page-grid--sidebar {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 400px;
 }
 
 .content-stack,
