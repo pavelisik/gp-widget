@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Shadow DOM и iframe · Стенд виджета v2</title>
+        <link rel="stylesheet" href="../assets/site.css" />
+    </head>
+    <body>
+        <header class="lab-header">
+            <div class="shell lab-header__inner">
+                <a class="lab-home" href="../">Стенд виджета v2</a>
+                <nav class="lab-nav" aria-label="Сценарии">
+                    <ul>
+                        <li><a href="../content/">В контенте</a></li>
+                        <li><a href="../sidebar/">В сайдбаре</a></li>
+                        <li><a href="../full-width/">На всю ширину</a></li>
+                        <li><a href="../article/">В длинной статье</a></li>
+                        <li><a href="../two-widgets/">Два виджета</a></li>
+                        <li><a href="../embedding-modes/" aria-current="page">Shadow DOM и iframe</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main class="shell test-page">
+            <div class="embedding-header">
+                <div>
+                    <h1>Shadow DOM и iframe</h1>
+                    <p>Оба экземпляра используют одинаковый <code>widget-id</code>.</p>
+                </div>
+                <section class="embed-metrics" aria-labelledby="embed-metrics-title">
+                    <h2 id="embed-metrics-title">Время до готовности</h2>
+                    <div class="embed-metrics__results" aria-live="polite">
+                        <dl>
+                            <div>
+                                <dt>Shadow DOM</dt>
+                                <dd id="shadow-time">...</dd>
+                            </div>
+                            <div>
+                                <dt>iframe</dt>
+                                <dd id="iframe-time">...</dd>
+                            </div>
+                        </dl>
+                        <p id="ready-summary"></p>
+                    </div>
+                </section>
+            </div>
+            <div class="widget-pair">
+                <section class="widget-slot" aria-labelledby="shadow-title">
+                    <h2 id="shadow-title" class="mock mock--caption">Shadow DOM (по умолчанию)</h2>
+                    <gp-widget widget-id="1bcade178c8b0c862396772c423cb95d"></gp-widget>
+                </section>
+                <section class="widget-slot" aria-labelledby="iframe-title">
+                    <h2 id="iframe-title" class="mock mock--caption">iframe (mode="iframe")</h2>
+                    <gp-widget widget-id="1bcade178c8b0c862396772c423cb95d" mode="iframe"></gp-widget>
+                </section>
+            </div>
+            <!-- Подключаем наблюдение до запуска embed.js. -->
+            <script>
+                (() => {
+                    const shadowWidget = document.querySelector('gp-widget:not([mode])');
+                    const iframeWidget = document.querySelector('gp-widget[mode="iframe"]');
+                    const outputs = {
+                        shadow: document.getElementById('shadow-time'),
+                        iframe: document.getElementById('iframe-time'),
+                    };
+                    const summary = document.getElementById('ready-summary');
+                    const pending = new Set(Object.keys(outputs));
+                    const readyAt = {};
+                    const listeners = new AbortController();
+                    let shadowFrame;
+                    const timeout = setTimeout(() => finish('Таймаут'), Math.max(0, 20_000 - performance.now()));
+
+                    function finish(status) {
+                        clearTimeout(timeout);
+                        cancelAnimationFrame(shadowFrame);
+                        listeners.abort();
+                        if (status) {
+                            for (const mode of pending) outputs[mode].textContent = '—';
+                            summary.textContent = status;
+                        }
+                        pending.clear();
+                    }
+
+                    function recordReady(mode) {
+                        if (!pending.delete(mode)) return;
+                        readyAt[mode] = Math.round(performance.now());
+                        outputs[mode].textContent = readyAt[mode] + ' мс';
+
+                        if (pending.size) return;
+                        const delta = readyAt.iframe - readyAt.shadow;
+                        if (delta === 0) {
+                            summary.textContent = 'Одновременно';
+                        } else {
+                            const faster = delta > 0 ? 'Shadow DOM' : 'iframe';
+                            summary.textContent = faster + ' быстрее на ' + Math.abs(delta) + ' мс';
+                        }
+                        finish();
+                    }
+
+                    function checkShadow() {
+                        const fields = shadowWidget.shadowRoot?.querySelectorAll('.w-widget input:enabled:not([type="hidden"])') ?? [];
+                        for (const field of fields) {
+                            const rect = field.getBoundingClientRect();
+                            if (rect.width && rect.height && getComputedStyle(field).visibility === 'visible') {
+                                recordReady('shadow');
+                                return;
+                            }
+                        }
+                        shadowFrame = requestAnimationFrame(checkShadow);
+                    }
+
+                    function onFrameMessage(event) {
+                        if (event.data?.channel !== 'gp-widget-v2' || event.data.type !== 'ready') return;
+                        const frame = iframeWidget.querySelector('iframe') ?? iframeWidget.shadowRoot?.querySelector('iframe');
+                        if (frame?.src && event.source === frame.contentWindow && event.origin === new URL(frame.src).origin) {
+                            recordReady('iframe');
+                        }
+                    }
+
+                    function onEmbedError(event) {
+                        if (event.target.matches?.('script[async][src$="/widget/v2/embed.js"]')) {
+                            finish('Ошибка');
+                        }
+                    }
+
+                    window.addEventListener('message', onFrameMessage, { signal: listeners.signal });
+                    document.addEventListener('error', onEmbedError, { capture: true, signal: listeners.signal });
+                    customElements.whenDefined('gp-widget').then(() => {
+                        if (!listeners.signal.aborted) shadowFrame = requestAnimationFrame(checkShadow);
+                    });
+                })();
+            </script>
+            <script async src="https://dev1.goprotect.ru/widget/v2/embed.js"></script>
+        </main>
+    </body>
+</html>

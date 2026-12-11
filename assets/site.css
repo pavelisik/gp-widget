@@ -217,12 +217,79 @@ h1 {
     min-inline-size: 0;
 }
 
+.embedding-header {
+    margin-block-end: 1rem;
+}
+
+.embedding-header h1 {
+    margin-block-end: 0.5rem;
+}
+
+.embedding-header p {
+    margin: 0;
+}
+
+.embed-metrics {
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #dfe3e8;
+    border-radius: 0.625rem;
+    background: #f6f7f9;
+}
+
+.embed-metrics h2 {
+    margin: 0 0 0.25rem;
+    font-size: 0.875rem;
+}
+
+.embed-metrics__results,
+.embed-metrics dl,
+.embed-metrics dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+}
+
+.embed-metrics__results {
+    align-items: start;
+    font-size: 0.875rem;
+}
+
+.embed-metrics dl {
+    margin: 0;
+}
+
+.embed-metrics dl > div {
+    column-gap: 0.375rem;
+    flex-wrap: nowrap;
+}
+
+.embed-metrics dt,
+.embed-metrics p {
+    color: #53606d;
+}
+
+.embed-metrics dd {
+    inline-size: 9ch;
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.embed-metrics__results > p {
+    flex: 1 0 min(100%, 16rem);
+    min-block-size: 1.5em;
+}
+
+.embedding-header,
 .widget-pair,
 .mock-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
 }
+.embedding-header,
 .widget-pair {
     align-items: start;
 }
@@ -243,6 +310,7 @@ gp-widget:not(:defined) {
     .shell {
         padding-inline: 8px;
     }
+    .embedding-header,
     .page-grid,
     .widget-pair {
         grid-template-columns: minmax(0, 1fr);
