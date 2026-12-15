@@ -95,7 +95,7 @@ h1 {
 
 .scenario-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin-block: 1.5rem 1.25rem;
     padding: 0;
@@ -159,15 +159,11 @@ h1 {
 .mock--caption {
     min-block-size: 3.5rem;
 }
-.mock--large,
-.mock--hero {
+.mock--large {
     min-block-size: 21rem;
 }
 .mock--medium {
     min-block-size: 12rem;
-}
-.mock--article {
-    min-block-size: 19rem;
 }
 
 .mock--sidebar {
@@ -210,8 +206,7 @@ h1 {
     align-self: stretch;
 }
 
-.content-stack,
-.article {
+.content-stack {
     display: grid;
     gap: 1rem;
     min-inline-size: 0;
@@ -312,6 +307,7 @@ gp-widget:not(:defined) {
     }
     .embedding-header,
     .page-grid,
+    .scenario-list,
     .widget-pair {
         grid-template-columns: minmax(0, 1fr);
     }
