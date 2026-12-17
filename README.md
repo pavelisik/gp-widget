@@ -11,6 +11,10 @@
 | [В сайдбаре](sidebar/index.html)                  | Виджет в узкой правой колонке.                                                                                      |
 | [На всю ширину (1 колонка)](full-width/index.html) | Одноколоночный виджет на всю ширину окна браузера. |
 | [На всю ширину (2 колонки)](full-width-two-columns/index.html) | Двухколоночный виджет на всю ширину окна браузера. |
+| [Тема GoProtect Default](theme-default/index.html) | Полноширинный виджет v2. |
+| [Тема White](theme-white/index.html) | Полноширинный виджет v2. |
+| [Тема White with Borders](theme-white-with-borders/index.html) | Полноширинный виджет v2. |
+| [Тема Gray](theme-gray/index.html) | Полноширинный виджет v2. |
 | [2 виджета (White и Default)](two-widgets/index.html)             | Два экземпляра с разными ID для проверки независимых черновиков.                                                    |
 | [2 виджета (Shadow DOM и iframe)](embedding-modes/index.html) | Один и тот же виджет в двух режимах. Панель показывает время до готовности каждого экземпляра и разницу между ними. |
 | [Автозамена v1 на v2](v1-with-replacement/index.html) | Виджет партнёра 33 на всю ширину окна браузера. |

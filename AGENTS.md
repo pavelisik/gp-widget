@@ -12,6 +12,7 @@
 - `sidebar/` — виджет в правой колонке шириной `400px` на широком экране (`.page-grid--sidebar`).
 - `full-width/` — одноколоночный виджет вне `.shell`, на всю ширину окна.
 - `full-width-two-columns/` — двухколоночный виджет вне `.shell`, на всю ширину окна.
+- `theme-default/`, `theme-white/`, `theme-white-with-borders/`, `theme-gray/` — полноширинные одноколоночные страницы отдельных тем виджета v2.
 - `two-widgets/` — два экземпляра с разными `widget-id` для проверки независимых черновиков.
 - `embedding-modes/` — два экземпляра с одинаковым `widget-id` для сравнения Shadow DOM и iframe.
 - `v1-with-replacement/` — автозамена v1 на v2 в полноширинном сценарии для партнёра 33.
