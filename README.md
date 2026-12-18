@@ -9,8 +9,8 @@
 | [Главная](index.html)                             | Каталог сценариев и навигация.                                                                                      |
 | [В контенте](content/index.html)                  | Виджет в основной колонке рядом с боковым меню.                                                                     |
 | [В сайдбаре](sidebar/index.html)                  | Виджет в узкой правой колонке.                                                                                      |
-| [На всю ширину (1 колонка)](full-width/index.html) | Одноколоночный виджет на всю ширину окна браузера. |
-| [На всю ширину (2 колонки)](full-width-two-columns/index.html) | Двухколоночный виджет на всю ширину окна браузера. |
+| [На всю ширину](full-width/index.html) | Двухколоночный виджет на всю ширину окна браузера. |
+| [На всю ширину (1 колонка)](full-width-single-columns/index.html) | Одноколоночный виджет на всю ширину окна браузера. |
 | [Тема GoProtect Default](theme-default/index.html) | Полноширинный виджет v2. |
 | [Тема White](theme-white/index.html) | Полноширинный виджет v2. |
 | [Тема White with Borders](theme-white-with-borders/index.html) | Полноширинный виджет v2. |
