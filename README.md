@@ -14,6 +14,7 @@
 | [Тема GoProtect Default](theme-default/index.html) | Полноширинный виджет v2. |
 | [Тема White](theme-white/index.html) | Полноширинный виджет v2. |
 | [Тема White with Borders](theme-white-with-borders/index.html) | Полноширинный виджет v2. |
+| [Тема White with Shadow](theme-white-with-shadow/index.html) | Полноширинный виджет v2. |
 | [Тема Gray](theme-gray/index.html) | Полноширинный виджет v2. |
 | [2 виджета (White и Default)](two-widgets/index.html)             | Два экземпляра с разными ID для проверки независимых черновиков.                                                    |
 | [2 виджета (Shadow DOM и iframe)](embedding-modes/index.html) | Один и тот же виджет в двух режимах. Панель показывает время до готовности каждого экземпляра и разницу между ними. |
